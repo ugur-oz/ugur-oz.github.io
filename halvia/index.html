@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halvia – Private GLP-1 Tracker for Android</title>
+<meta name="description" content="Halvia is a private, offline GLP-1 companion. Log shots or pills, rotate injection sites, track weight, protein, water and fiber, journal side effects and export a report for your doctor. No account.">
+<meta name="theme-color" content="#0F766E">
+<meta property="og:title" content="Halvia – Private GLP-1 Tracker">
+<meta property="og:description" content="Log doses, rotate sites, hit protein goals, track side effects. Offline. No account.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0F766E;--teal-d:#0b5a54;--teal-l:#e6f2f0;
+  --coral:#F97360;--coral-l:#fde9e5;
+  --bg:#FAFAF7;--ink:#0B1F1E;--muted:#506362;--line:#e3e8e5;--card:#ffffff;
+  --r:20px;--shadow:0 10px 30px rgba(11,31,30,.08),0 2px 6px rgba(11,31,30,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;font-family:Inter,sans-serif;font-weight:700;letter-spacing:0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-l);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.lead{font-size:19px;color:var(--muted);max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:var(--shadow)}
+.btn-ghost{color:var(--teal);border:1.5px solid var(--teal)}
+.small{font-size:14px;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(250,250,247,.85);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--teal),#14a394);position:relative}
+.logo-mark:after{content:"";position:absolute;left:7px;right:7px;top:14px;height:3px;border-radius:2px;background:var(--coral)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:72px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font-size:14px;color:var(--muted)}
+.trust span:before{content:"✓ ";color:var(--teal);font-weight:700}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.phone-zone{order:-1}}
+
+/* phone mock */
+.phone-zone{position:relative;display:flex;justify-content:center}
+.blob{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#d8eeea,transparent 60%),radial-gradient(circle at 70% 70%,var(--coral-l),transparent 60%);filter:blur(6px);z-index:0}
+.phone{position:relative;z-index:1;width:300px;border-radius:40px;background:var(--ink);padding:12px;box-shadow:0 30px 60px rgba(11,31,30,.25)}
+.screen{background:var(--bg);border-radius:30px;padding:22px 18px;min-height:560px}
+.s-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(11,31,30,.06);margin-bottom:12px}
+.count{background:linear-gradient(135deg,var(--teal),#119485);color:#fff}
+.count .k{font-size:12px;opacity:.85}
+.count .v{font-family:Fraunces,serif;font-size:34px;font-weight:700;line-height:1.1}
+.count .btnmini{display:inline-block;margin-top:10px;background:#fff;color:var(--teal);font-size:12px;font-weight:700;padding:7px 12px;border-radius:10px}
+.rings{display:flex;justify-content:space-between;text-align:center;font-size:11px;color:var(--muted)}
+.ring{width:58px;height:58px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--ink)}
+.ring.p{background:conic-gradient(var(--teal) 0 72%,var(--teal-l) 72% 100%)}
+.ring.w{background:conic-gradient(#3aa6c9 0 55%,#e3f2f7 55% 100%)}
+.ring.f{background:conic-gradient(var(--coral) 0 40%,var(--coral-l) 40% 100%)}
+.ring i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;font-style:normal}
+.k2{font-size:12px;color:var(--muted);margin-bottom:6px}
+
+/* sections */
+section{padding:84px 0}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g3{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:box-shadow .2s}
+.feat:hover{box-shadow:var(--shadow)}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:var(--teal-l)}
+.ico.c{background:var(--coral-l)}
+.feat p{margin:0;color:var(--muted);font-size:16px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.tag.free{background:var(--teal-l);color:var(--teal)}
+.tag.pro{background:var(--coral-l);color:#b8442f}
+
+.steps{counter-reset:s}
+.step{position:relative;padding:26px 26px 26px 84px;background:var(--card);border-radius:var(--r);border:1px solid var(--line)}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:24px;top:24px;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+.step p{margin:0;color:var(--muted)}
+
+.private{background:var(--ink);color:#e9f1ef;border-radius:32px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.private h2{color:#fff}
+.private ul{list-style:none;padding:0;margin:0}
+.private li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.private li:before{content:"●  ";color:var(--coral)}
+@media(max-width:800px){.private{grid-template-columns:1fr;padding:36px}}
+
+/* pricing */
+.prices{grid-template-columns:repeat(3,1fr);align-items:stretch}
+@media(max-width:900px){.prices{grid-template-columns:1fr}}
+.price{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column}
+.price.best{border:2px solid var(--teal);box-shadow:var(--shadow);position:relative}
+.price.best .badge{position:absolute;top:-13px;left:30px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+.amt{font-family:Fraunces,serif;font-size:44px;font-weight:700;margin:6px 0 0}
+.amt small{font-family:Inter,sans-serif;font-size:16px;color:var(--muted);font-weight:500}
+.price ul{padding-left:20px;color:var(--muted);flex:1}
+.freebox{margin-top:24px;background:var(--teal-l);border-radius:var(--r);padding:22px 26px}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--teal);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin:12px 0 0}
+
+.disclaimer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--coral);border-radius:16px;padding:24px 28px;font-size:15px;color:var(--muted)}
+.disclaimer strong{color:var(--ink)}
+
+.cta-band{background:linear-gradient(135deg,var(--teal),#0c8a80);color:#fff;border-radius:32px;padding:56px;text-align:center}
+.cta-band h2{color:#fff}
+.cta-band .btn-primary{background:#fff;color:var(--teal)}
+
+footer{padding:48px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer a{color:var(--muted)}
+.tm{font-size:12px;margin-top:14px;max-width:760px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Halvia</a>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary" style="padding:10px 16px;font-size:14px" href="https://play.google.com/store/apps/details?id=com.halvia.app">Get the app</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">GLP-1 companion · Android</span>
+      <h1>Your GLP-1 journey, <span style="color:var(--teal)">calmly</span> organised.</h1>
+      <p class="lead">Log shots or pills, rotate injection sites, hit your protein, water and fiber goals, and spot side-effect patterns. It's private, works offline, and needs no account.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.halvia.app" aria-label="Get it on Google Play">
+          <svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path fill="#34A853" d="M1 1l10 10L1 21c-.4-.2-.7-.7-.7-1.3V2.3C.3 1.7.6 1.2 1 1z"/><path fill="#FBBC04" d="M14.5 7.5L11 11l3.5 3.5 4-2.3c1.1-.6 1.1-1.8 0-2.4z"/><path fill="#EA4335" d="M1 21l10-10 3.5 3.5L3 21.1c-.8.4-1.5.3-2-.1z"/><path fill="#4285F4" d="M1 1c.5-.4 1.2-.5 2-.1l11.5 6.6L11 11z"/></svg>
+          Get it on Google Play
+        </a>
+        <a class="btn btn-ghost" href="#features">See features</a>
+      </div>
+      <p class="small">Free core features · Premium with a 7-day free trial on the yearly plan</p>
+      <div class="trust"><span>No account</span><span>Works offline</span><span>No ads</span><span>Data stays on your phone</span></div>
+    </div>
+
+    <div class="phone-zone" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone"><div class="screen">
+        <div class="s-top"><span>Today</span><span>Week 9</span></div>
+        <div class="card count">
+          <div class="k">Next dose in</div>
+          <div class="v">2 days 4 h</div>
+          <div class="k">Suggested site: right thigh</div>
+          <span class="btnmini">Log dose</span>
+        </div>
+        <div class="card">
+          <div class="k2">Today's goals</div>
+          <div class="rings">
+            <div><div class="ring p"><i>72%</i></div>Protein</div>
+            <div><div class="ring w"><i>55%</i></div>Water</div>
+            <div><div class="ring f"><i>40%</i></div>Fiber</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="k2">Estimated level (educational)</div>
+          <svg viewBox="0 0 240 80" width="100%" height="80">
+            <path d="M0 75 L20 40 C30 45 45 52 60 55 L60 55 L80 28 C95 34 110 40 120 43 L140 20 C155 27 170 32 180 35 L200 15 C215 22 230 27 240 29" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+            <path d="M0 75 L20 40 C30 45 45 52 60 55 L80 28 C95 34 110 40 120 43 L140 20 C155 27 170 32 180 35 L200 15 C215 22 230 27 240 29 L240 80 L0 80Z" fill="#0F766E" opacity=".08"/>
+          </svg>
+        </div>
+        <div class="card">
+          <div class="k2">Weight trend</div>
+          <svg viewBox="0 0 240 50" width="100%" height="50"><polyline points="0,8 30,12 60,15 90,20 120,22 150,27 180,30 210,34 240,36" fill="none" stroke="#F97360" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="center" style="max-width:680px;margin-bottom:44px">
+      <span class="eyebrow">Features</span>
+      <h2>Everything you track on a GLP-1, in one quiet place</h2>
+      <p class="lead center">Works with semaglutide, tirzepatide, liraglutide and more, as weekly shots or daily pills.</p>
+    </div>
+    <div class="grid g3">
+      <div class="feat"><div class="ico">💉</div><h3>Dose & pill log <span class="tag free">Free</span></h3><p>Log injections or tablets in seconds, with titration steps and notes.</p></div>
+      <div class="feat"><div class="ico">⏱️</div><h3>Countdown & reminders <span class="tag free">Free</span></h3><p>See exactly when your next dose is due. Gentle local reminders.</p></div>
+      <div class="feat"><div class="ico">🧭</div><h3>Site rotation map <span class="tag free">Free</span></h3><p>A body map shows where you injected last and suggests a fresh spot.</p></div>
+      <div class="feat"><div class="ico c">🥚</div><h3>Protein, water & fiber <span class="tag free">Free</span></h3><p>One-tap daily goals to help protect muscle and ease common side effects.</p></div>
+      <div class="feat"><div class="ico">⚖️</div><h3>Weight & BMI <span class="tag free">Free</span></h3><p>Log weight and see BMI, total and % lost at a glance.</p></div>
+      <div class="feat"><div class="ico c">📈</div><h3>Estimated level curve <span class="tag pro">Premium</span></h3><p>An educational curve based on published half-life, so you can see how doses build up over time.</p></div>
+      <div class="feat"><div class="ico c">📝</div><h3>Side effects & food noise <span class="tag pro">Premium trends</span></h3><p>Journal nausea, mood and "food noise", then spot patterns across dose changes.</p></div>
+      <div class="feat"><div class="ico">🌿</div><h3>Maintenance mode <span class="tag pro">Premium</span></h3><p>Support for tapering, lower doses or coming off, with your doctor's plan.</p></div>
+      <div class="feat"><div class="ico">📄</div><h3>Doctor report <span class="tag pro">Premium</span></h3><p>A clean PDF of doses, weight and symptoms for your next appointment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:20px">
+  <div class="wrap">
+    <div class="center" style="max-width:640px;margin-bottom:40px">
+      <span class="eyebrow">How it works</span>
+      <h2>Set up in under a minute</h2>
+    </div>
+    <div class="grid g3 steps">
+      <div class="step"><h3>Add your medication</h3><p>Pick your medication, form (shot or pill) and schedule, exactly as prescribed.</p></div>
+      <div class="step"><h3>Log in one tap</h3><p>Log doses, sites, weight and daily goals in seconds. Reminders keep you on track.</p></div>
+      <div class="step"><h3>See the story</h3><p>Charts, trends and a doctor-ready report turn your notes into clear insight.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="private">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.1);color:#9fe3d9">Private by design</span>
+        <h2>Your health data never leaves your phone.</h2>
+        <p style="color:#b9cbc8">We built Halvia so that we couldn't see your data even if we wanted to.</p>
+      </div>
+      <ul>
+        <li>No account, no sign-up, no email</li>
+        <li>Works fully offline</li>
+        <li>No ads, no trackers, no data selling</li>
+        <li>Export or delete everything any time</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="center" style="max-width:640px;margin-bottom:44px">
+      <span class="eyebrow">Pricing</span>
+      <h2>Generous free tier. Premium when you want more.</h2>
+    </div>
+    <div class="grid prices">
+      <div class="price">
+        <h3>Monthly</h3>
+        <div class="amt">$6.99<small> / month</small></div>
+        <p class="small">Cancel any time in Google Play.</p>
+        <ul><li>All Premium features</li><li>Flexible, month to month</li></ul>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.halvia.app">Get Halvia</a>
+      </div>
+      <div class="price best">
+        <span class="badge">7-day free trial</span>
+        <h3>Yearly</h3>
+        <div class="amt">$39.99<small> / year</small></div>
+        <p class="small">About $3.33 / month, roughly half the price of monthly.</p>
+        <ul><li>All Premium features</li><li>Try free for 7 days</li></ul>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.halvia.app">Start free trial</a>
+      </div>
+      <div class="price">
+        <h3>Lifetime</h3>
+        <div class="amt">$79.99<small> once</small></div>
+        <p class="small">Pay once. No subscription.</p>
+        <ul><li>All Premium features</li><li>Future Premium updates included</li></ul>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.halvia.app">Get lifetime</a>
+      </div>
+    </div>
+    <div class="freebox">
+      <strong>Free forever:</strong> dose & pill logging, weight logging, reminders, injection-site rotation, and protein, water & fiber trackers.<br>
+      <strong>Premium adds:</strong> estimated medication level curve, full charts & insights, side-effect trends, doctor PDF report, maintenance mode and dark theme.
+      <p class="small" style="margin:8px 0 0">Prices in USD. Local prices are shown in Google Play. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap" style="max-width:820px">
+    <div class="center" style="margin-bottom:36px">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <details><summary>Which medications does Halvia support?</summary><p>Common GLP-1 and GIP/GLP-1 medications, including semaglutide (Ozempic®, Wegovy® injection and pill, Rybelsus®), tirzepatide (Mounjaro®, Zepbound®), liraglutide (Saxenda®, Victoza®) and dulaglutide. You can also add a custom medication with your own schedule.</p></details>
+    <details><summary>Does Halvia tell me what dose to take?</summary><p>No. Halvia never recommends, calculates or changes doses. You enter what your prescriber has told you, and Halvia helps you keep track of it.</p></details>
+    <details><summary>What is the "estimated medication level" curve?</summary><p>It's an educational visual based on each medication's published half-life. It shows how doses can overlap and build up over time. It's an estimate, not a blood test, and shouldn't be used to make treatment decisions.</p></details>
+    <details><summary>Where is my data stored?</summary><p>Only on your device. There's no account and no cloud sync. Purchases are verified through Google Play and RevenueCat using anonymous identifiers. See the <a href="privacy-policy.html">Privacy Policy</a>.</p></details>
+    <details><summary>What happens if I change phones?</summary><p>Export your data (CSV) from the app and keep it somewhere safe. Premium purchases can be restored on any device signed in to the same Google account.</p></details>
+    <details><summary>Is there an iPhone version?</summary><p>Halvia is available on Android first. Join the waitlist at feudigitaleu@gmail.com to hear about iOS.</p></details>
+    <details><summary>Which languages are supported?</summary><p>English, German, Spanish, French, Portuguese (Brazil), Italian, Turkish, Dutch and Polish. This website is in English, and the app follows your phone's language.</p></details>
+    <details><summary>How do I cancel?</summary><p>Open Google Play → Profile → Payments & subscriptions → Subscriptions → Halvia → Cancel. Uninstalling the app does not cancel a subscription.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" style="max-width:920px">
+    <div class="disclaimer" role="note">
+      <strong>Medical disclaimer.</strong> Halvia is a personal tracking tool for information and education only. It is not medical advice and is not a medical device. It does not diagnose, treat or recommend doses. Estimated medication levels are based on published data and are not actual measurements. Always follow your prescriber's instructions and talk to your doctor or pharmacist before changing your medication, diet or routine.
+      
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Start your calm, private GLP-1 log today.</h2>
+      <p style="color:#d6f0ec;margin:0 0 24px">Free on Android. No account needed.</p>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.halvia.app">Get it on Google Play</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Halvia</a>
+      <p class="tm">Ozempic®, Wegovy®, Rybelsus®, Saxenda® and Victoza® are registered trademarks of Novo Nordisk A/S. Mounjaro® and Zepbound® are registered trademarks of Eli Lilly and Company. Halvia is not affiliated with, endorsed by or sponsored by Novo Nordisk or Eli Lilly. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </div>
+    <div>
+      <a href="privacy-policy.html">Privacy Policy</a> ·
+      <a href="terms.html">Terms of Use</a> ·
+      <a href="mailto:feudigitaleu@gmail.com">Contact</a>
+      <p>© <span id="y">2026</span> Halvia</p>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
