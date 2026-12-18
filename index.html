@@ -1,44 +1,88 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Praynex</title>
-    <meta name="description" content="Praynex - Namaz vakitlerini takip edin ve ibadet alışkanlıklarınızı geliştirin.">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #e2e8f0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        .container { padding: 2rem; }
-        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-        p { font-size: 1.1rem; color: #94a3b8; }
-        a {
-            display: inline-block;
-            margin-top: 1.5rem;
-            padding: 0.75rem 2rem;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            font-weight: 600;
-            transition: transform 0.2s;
-        }
-        a:hover { transform: scale(1.05); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrayNex: Namaz Vakti, Ezan Hatırlatıcı ve Namaz Arkadaşı | Prayer Times & Salah Tracker</title>
+<meta name="description" content="PrayNex: namaz vakitleri, vakit hatırlatıcı, kıble, kaza takibi ve namaz arkadaşı. Ücretsiz Android uygulaması. Prayer times and salah tracker with a prayer buddy. Gebetszeiten und Gebets-Tracker mit Gebetspartner.">
+<link rel="canonical" href="https://ugur-oz.github.io/">
+<meta name="theme-color" content="#2C1810">
+<meta property="og:title" content="PrayNex: Namaz Vakti ve Namaz Arkadaşı">
+<meta property="og:description" content="Namaz vakitleri, vakit hatırlatıcı, kıble, kaza takibi ve namaz arkadaşı. Ücretsiz.">
+<meta property="og:url" content="https://ugur-oz.github.io/">
+<meta property="og:image" content="https://ugur-oz.github.io/praynex/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="https://ugur-oz.github.io/praynex/icon.png">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FBF6EE;color:#2C1810;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+header img{border-radius:10px}
+header b{font-size:20px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.lead{font-size:18px;color:#5B4636;margin:0 0 22px;max-width:60ch}
+.cta{display:inline-block;background:#2C1810;color:#FBF6EE;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:12px}
+.cta:hover{background:#4A2C1C}
+.cta:focus-visible,a:focus-visible{outline:3px solid #C98A2B;outline-offset:2px}
+section{margin-top:36px}
+h2{font-size:20px;margin:0 0 6px}
+section p{margin:0 0 12px;color:#5B4636}
+.links{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.links a{display:block;background:#fff;border:1px solid #E6D9C6;border-radius:10px;padding:8px 14px;color:#2C1810;text-decoration:none;font-size:15px}
+.links a:hover{border-color:#C98A2B}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid #E6D9C6;font-size:14px;color:#7A6656;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:#7A6656}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>🕌 Praynex</h1>
-        <p>Namaz vakitlerini takip edin ve ibadet alışkanlıklarınızı geliştirin.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.praynex">Google Play'den İndirin</a>
-    </div>
+<div class="wrap">
+<header><img src="https://ugur-oz.github.io/praynex/icon.png" alt="" width="44" height="44"><b>PrayNex</b></header>
+
+<main>
+<h1>Namazı yalnız kılma.</h1>
+<p class="lead">PrayNex namaz vakitlerini gösterir, vakit girince hatırlatır ve beş vakit namazı bir arkadaşınla birlikte takip etmeni sağlar. Kıble pusulası, zikirmatik, kaza takibi ve ana ekran widget'ı da içinde. Android için ücretsiz, 18 dilde.</p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.praynex&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Droot">Google Play'den ücretsiz indir</a>
+
+<section lang="tr">
+<h2>Türkçe</h2>
+<p>Şehrinin namaz vakitleri, 30 günlük imsakiye ve uygulama rehberleri.</p>
+<ul class="links">
+<li><a href="/praynex/">PrayNex ana sayfa</a></li>
+<li><a href="/praynex/namaz-vakitleri/">Namaz vakitleri: 81 il ve Avrupa şehirleri</a></li>
+<li><a href="/praynex/namaz-takip-uygulamasi/">Namaz takip uygulaması</a></li>
+<li><a href="/praynex/kaza-namazi-takibi/">Kaza namazı takibi</a></li>
+<li><a href="/praynex/kible-pusulasi/">Kıble pusulası</a></li>
+</ul>
+</section>
+
+<section lang="de">
+<h2>Deutsch</h2>
+<p>Gebetszeiten für Städte in Deutschland und die Gebets-App mit Gebetspartner. Die App gibt es auf Deutsch, Türkisch und in 16 weiteren Sprachen.</p>
+<ul class="links">
+<li><a href="/praynex/de/gebetszeiten/">Gebetszeiten Deutschland</a></li>
+<li><a href="/praynex/de/gebetszeiten/berlin/">Gebetszeiten Berlin</a></li>
+<li><a href="/praynex/de/gebetszeiten/koln/">Gebetszeiten Köln</a></li>
+<li><a href="/praynex/de/gebets-app/">Gebets-App mit Gebetspartner</a></li>
+</ul>
+</section>
+
+<section lang="en">
+<h2>English</h2>
+<p>Prayer times, reminders and a salah tracker you share with a prayer buddy. Free on Android, in 18 languages.</p>
+<ul class="links">
+<li><a href="/praynex/en/salah-tracker/">Salah tracker with a prayer buddy</a></li>
+<li><a href="/praynex/">PrayNex home (Turkish / English)</a></li>
+</ul>
+</section>
+</main>
+
+<footer>
+<span>© 2026 PrayNex</span>
+<a href="/praynex/privacy.html">Gizlilik Politikası / Privacy</a>
+<a href="mailto:feudigitaleu@gmail.com">İletişim</a>
+</footer>
+</div>
 </body>
 </html>
