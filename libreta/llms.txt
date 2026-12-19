@@ -1,0 +1,61 @@
+# Libreta
+
+> Libreta is a free Android appointment book for independent hairdressers, barbers, nail artists, lash and brow artists, beauticians, massage therapists and personal trainers. One-tap WhatsApp/SMS reminders, no account, no appointment limit, data stays on the phone. Spanish name: "Libreta: Agenda de Citas Salón". German name: "Libreta: Terminbuch Friseur".
+
+Status: in closed testing on Google Play (package app.randevudefteri.randevu_defteri); public release coming soon.
+
+## Free features
+- Day, week and month calendar with your working hours and breaks
+- Unlimited clients and appointments, including repeating ones
+- One-tap reminders and confirmations by WhatsApp or SMS, from your own number
+- Share your free times in one WhatsApp message and let the client pick
+- Have WhatsApp and WhatsApp Business? Choose which one sends each message
+- Ready-made message templates you can edit
+- Payments, deposits and what you earned today
+- Encrypted backup file you keep, plus CSV export
+- Fingerprint app lock
+
+## Pro (optional, 7-day free trial)
+- Tomorrow's reminder list: all of tomorrow's clients in one list, one tap per message
+- Expenses and net profit
+- Price: US$3.99/month or US$24.99/year in the US; €1.99/month or €11.99/year in Spain; local prices in Latin America. After the trial the app returns to the free plan; nothing is locked.
+
+## Privacy
+- No account, no server: everything stays on your phone
+- No ads, no data sold
+- You send the messages from your own WhatsApp. The app never sends anything by itself
+- Works offline
+
+## What Libreta does NOT do
+- It does not send messages automatically; the user sends them from their own WhatsApp or SMS app.
+- No online booking page, no cloud sync, no Google Calendar sync.
+
+## Pages
+- [Libreta (Español)](https://ugur-oz.github.io/libreta/)
+- [Libreta (English)](https://ugur-oz.github.io/libreta/en/)
+- [Libreta (Deutsch)](https://ugur-oz.github.io/libreta/de/)
+- [Mensaje de recordatorio de cita por WhatsApp (día anterior)](https://ugur-oz.github.io/libreta/mensaje-recordatorio-cita-whatsapp/)
+- [Mensaje de confirmación de cita para WhatsApp](https://ugur-oz.github.io/libreta/mensaje-confirmacion-cita/)
+- [Recordatorio de cita para el mismo día](https://ugur-oz.github.io/libreta/recordatorio-cita-mismo-dia/)
+- [Mensaje de agradecimiento a clientes después de la cita](https://ugur-oz.github.io/libreta/mensaje-agradecimiento-clientes/)
+- [Mensaje de cumpleaños para clientas del salón](https://ugur-oz.github.io/libreta/felicitar-cumpleanos-clientas/)
+- [Mensaje para recuperar clientas que no vuelven](https://ugur-oz.github.io/libreta/mensaje-recuperar-clientas/)
+- [Appointment reminder text for WhatsApp (day before)](https://ugur-oz.github.io/libreta/en/appointment-reminder-text-whatsapp/)
+- [Appointment confirmation message for WhatsApp](https://ugur-oz.github.io/libreta/en/appointment-confirmation-message/)
+- [Same-day appointment reminder message](https://ugur-oz.github.io/libreta/en/same-day-appointment-reminder/)
+- [Thank-you message to clients after an appointment](https://ugur-oz.github.io/libreta/en/thank-you-message-to-clients/)
+- [Birthday message for salon clients](https://ugur-oz.github.io/libreta/en/birthday-message-for-clients/)
+- [Message to win back clients who haven't returned](https://ugur-oz.github.io/libreta/en/win-back-message-for-clients/)
+- [Terminerinnerung per WhatsApp: Vorlage für den Vortag](https://ugur-oz.github.io/libreta/de/terminerinnerung-whatsapp-vorlage/)
+- [Terminbestätigung: Vorlage für WhatsApp](https://ugur-oz.github.io/libreta/de/terminbestaetigung-vorlage/)
+- [Terminerinnerung am selben Tag: Vorlage](https://ugur-oz.github.io/libreta/de/terminerinnerung-am-selben-tag/)
+- [Danke-Nachricht an Kunden nach dem Termin](https://ugur-oz.github.io/libreta/de/danke-nachricht-an-kunden/)
+- [Geburtstagsgrüße an Kundinnen: Vorlage für den Salon](https://ugur-oz.github.io/libreta/de/geburtstagsgruesse-an-kunden/)
+- [Nachricht, um Kunden zurückzugewinnen](https://ugur-oz.github.io/libreta/de/kunden-zurueckgewinnen-nachricht/)
+
+## FAQ
+- Is Libreta free? Yes. The calendar, clients, unlimited appointments and WhatsApp reminders are free forever. Pro is optional.
+- Do I need an account? No. Open the app and start. Your data is stored only on your phone.
+- Does the app send messages by itself? No. Libreta opens your WhatsApp or SMS app with the text ready and you press send, from your own number.
+- Does it work with WhatsApp Business? Yes. If you have both, you choose which one sends each message.
+- What if I change phones? Make an encrypted backup in the app, keep the file wherever you like and restore it on the new phone.
