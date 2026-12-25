@@ -3,7 +3,10 @@
 Bağımlılık yok. Çıktı: libreta/ (ES kök, en/, de/), şablon sayfaları, sitemap, llms.txt.
 Mesaj metinleri uygulamanın ARB dosyalarından birebir alınmıştır (lib/l10n/app_*.arb).
 Sadece uygulamada gerçekten olan özellikler yazılır (bkz. buyume/reklam-edilebilir-ozellikler.md)."""
-import html, json, os, datetime
+import html, json, os, sys, datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tour import TOUR
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'libreta')
 BASE = 'https://ugur-oz.github.io/libreta'
@@ -261,7 +264,9 @@ section{padding:40px 0}h2{font-size:1.6rem;color:var(--plum);margin:0 0 16px}
 details{background:#fff;border:1px solid #eadfcd;border-radius:12px;padding:12px 16px;margin:8px 0}summary{font-weight:700;cursor:pointer;color:var(--plum)}
 .cta-box{background:var(--plum);color:#fff;border-radius:18px;padding:26px;text-align:center}
 footer{background:var(--plum);color:#e8dbe7;padding:24px 0;font-size:.9rem}footer a{color:var(--gold2)}
-@media(max-width:760px){.hero .wrap,.cards,.tpls{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:1.8rem}nav a{margin-left:8px}}"""
+.row{display:grid;grid-template-columns:270px 1fr;gap:52px;align-items:center;max-width:860px;margin:0 auto;padding:24px 0}.row:nth-of-type(even){grid-template-columns:1fr 270px}.row:nth-of-type(even) img{order:2}
+.row img{width:100%;height:auto;border-radius:20px;box-shadow:0 16px 36px rgba(59,31,58,.22)}.row h3{font-size:1.35rem;margin:0 0 8px;color:var(--plum)}.row p{margin:0 0 10px}.row ul{margin:0;padding-left:18px}.row li{margin:6px 0}
+@media(max-width:760px){.row,.row:nth-of-type(even){grid-template-columns:1fr;gap:18px;justify-items:center}.row:nth-of-type(even) img{order:0}.row img{max-width:270px}.hero .wrap,.cards,.tpls{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:1.8rem}nav a{margin-left:8px}}"""
 
 def url(lang, path=''):
     return f"{BASE}/{L[lang]['dir']}{path}"
@@ -305,7 +310,7 @@ def faq_html(items):
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, 'w', encoding='utf-8') as f:
+    with open(full, 'w', encoding='utf-8', newline='\n') as f:
         f.write(content)
 
 sitemap = []
@@ -319,17 +324,21 @@ def landing(lang):
               'operatingSystem': 'Android', 'applicationCategory': 'BusinessApplication',
               'description': t['desc'], 'inLanguage': t['htmllang'],
               'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR' if lang != 'en' else 'USD'},
-              'url': url(lang), 'image': f'{BASE}/img/icon-192.png'}
+              'url': url(lang), 'image': f'{BASE}/img/icon-192.png',
+              'screenshot': [f'{BASE}/img/{lang}-{i}.webp' for i in range(1, 7)]}
     jsonld = {'@context': 'https://schema.org', '@graph': [app_ld, faq_ld(t['faq'])]}
     tpl_links = ''.join(f'<a class="tpl" href="{url(lang, t["slugs"][k] + "/")}"><strong>{e(t["kinds"][k])}</strong><br>{e(t["tpl_titles"][k])}</a>' for k in KINDS)
+    tour = TOUR[lang]
+    rows = ''.join(f'<div class="row"><img src="{up}img/{lang}-{i}.webp" alt="Libreta: {e(h)}" loading="lazy" width="540" height="1080"><div><h3>{e(h)}</h3><p>{e(p)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in li)}</ul></div></div>'
+                   for i, (h, p, li) in enumerate(tour['rows'], 1))
     body = f"""<div class="hero"><div class="wrap"><div><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p>
 <a class="btn" href="{e(play(lang, 'landing_' + lang))}" rel="noopener">{e(t['cta'])}</a><p class="note">{e(t['beta'])}</p></div>
 <img src="{up}img/{lang}-1.webp" alt="Libreta" width="300" height="600"></div></div>
-<main class="wrap"><section><p>{e(t['for'])}</p>
-<div class="cards"><div class="card"><h3>{e(t['free_h'])}</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in t['free'])}</ul></div>
+<main class="wrap"><section><h2>{e(tour['what_h'])}</h2><p>{e(tour['what'])}</p><p>{e(t['for'])}</p></section>
+<section><h2>{e(tour['look_h'])}</h2>{rows}</section>
+<section><div class="cards"><div class="card"><h3>{e(t['free_h'])}</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in t['free'])}</ul></div>
 <div class="card"><h3>{e(t['pro_h'])}</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in t['pro'])}</ul></div>
 <div class="card"><h3>{e(t['priv_h'])}</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in t['priv'])}</ul></div></div></section>
-<section><div class="shots">{''.join(f'<img src="{up}img/{lang}-{i}.webp" alt="Libreta {i}" loading="lazy" width="270" height="540">' for i in range(1, 5))}</div></section>
 <section id="plantillas"><h2>{e(t['tpl_h'])}</h2><p>{e(t['tpl_lead'])}</p><div class="tpls">{tpl_links}</div></section>
 <section><h2>{e(t['faq_h'])}</h2>{faq_html(t['faq'])}</section>
 <section><div class="cta-box"><h2 style="color:#fff">{e(t['h1'])}</h2><a class="btn" href="{e(play(lang, 'landing_bottom_' + lang))}" rel="noopener">{e(t['cta'])}</a><p class="note">{e(t['beta'])}</p></div></section></main>"""
