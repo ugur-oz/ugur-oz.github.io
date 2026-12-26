@@ -4,3 +4,4 @@ Allow: /
 Sitemap: https://ugur-oz.github.io/praynex/sitemap.xml
 Sitemap: https://ugur-oz.github.io/libreta/sitemap.xml
 Sitemap: https://ugur-oz.github.io/kapori/sitemap.xml
+Sitemap: https://ugur-oz.github.io/nobench-site/sitemap.xml
